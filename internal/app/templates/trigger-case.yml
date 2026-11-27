@@ -1,0 +1,8 @@
+# A trigger case: the run stops once a skill loads or after `window` tool
+# calls. Add near-miss cases with expect: none for requests that sound like
+# the skill but should not load it.
+kind: trigger
+expect: my-skill
+query: implicit
+prompt: |
+  Replace this with a request that should load my-skill without naming it.

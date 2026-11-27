@@ -1,0 +1,31 @@
+# myoo-eval suite. Reference: https://github.com/myoo-ai/eval
+#
+# What the "with" arm installs. Paths are relative to this file. The
+# evals directories inside skills are never copied into the sandbox.
+install:
+  plugin: ..
+  # skills: [../skills]
+  # rules: [../rules]
+
+# Arms to compare. The first is under test, the others are baselines.
+arms: [with, none]
+
+# Harnesses to run. Without harnesses, every installed built-in harness
+# runs. Every harness uses Claude Sonnet 5.5 unless a model is pinned.
+# harnesses: [claude, omp]
+# models:
+#   omp: anthropic/claude-opus-5-5
+
+runs: 3
+max_cost: 10
+
+# Limits per case, each case can override them. A failed try gets the
+# retry prompt in the same session until the tries run out.
+# tries: 3
+# timeout: 10m
+# max_tokens: 400000
+# max_changed_lines: 200
+
+# Hosts the agent may reach besides the model API.
+# network:
+#   allow: [docs.example.com]
